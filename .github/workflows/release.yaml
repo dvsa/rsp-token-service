@@ -54,11 +54,11 @@ jobs:
         env:
           RELEASE_BUCKET: ${{ secrets.RSP_NONPROD_S3_BUCKET_NAME }}
           RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
-          LAMBDA_KEY_PATH: ${{ vars.S3_KEY_PATH }}
+          S3_KEY_PATH: ${{ vars.S3_KEY_PATH }}
         run: |
           aws s3api put-object \
             --bucket "$RELEASE_BUCKET" \
-            --key "$LAMBDA_KEY_PATH/decrypt/release-$RELEASE_TAG.zip" \
+            --key "$S3_KEY_PATH/decrypt/release-$RELEASE_TAG.zip" \
             --body release-build/decrypt.zip \
             --content-type application/zip \
             --tagging promote=YES \
