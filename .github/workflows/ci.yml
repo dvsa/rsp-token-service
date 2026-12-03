@@ -58,7 +58,7 @@ jobs:
       npm-version: 11.x
 
   upload-s3:
-    if: startsWith(github.ref, 'refs/heads/feat/') || startsWith(github.ref, 'refs/heads/feature/') || startsWith(github.ref, 'refs/heads/fix/') || startsWith(github.ref, 'refs/heads/main')
+    if: startsWith(github.ref, 'refs/heads/feat/') || startsWith(github.ref, 'refs/heads/feature/') || startsWith(github.ref, 'refs/heads/fix/') || github.ref == 'refs/heads/main'
     uses: dvsa/.github/.github/workflows/upload-to-s3.yaml@v7
     needs: [ lint, test, build, build-names ]
     with:
