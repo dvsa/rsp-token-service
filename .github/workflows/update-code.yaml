@@ -8,21 +8,22 @@ on:
         default: nonprod
         type: environment
       zip_archive:
-        description: 'Enter the name of the zip object from S3 to deploy. Example: master.zip'
+        description: 'Enter the name of the zip object from S3 to deploy. Example: main.zip'
         required: true
-        default: master.zip
+        default: main.zip
         type: string
 
 jobs:
   update-lambda-code:
-    uses: dvsa/.github/.github/workflows/update-lambda-function.yaml@v2.2
+    uses: dvsa/.github/.github/workflows/update-lambda-function.yaml@v7
     with:
       environment: ${{ github.event.inputs.environment }}
-      lambda_function_name: rsp-nonprod-apis-token-decrypt
-      bucket_key: token/decrypt/${{ github.event.inputs.zip_archive }}
+      lambda-function-name: rsp-nonprod-apis-token-decrypt
+      bucket-key: token/decrypt/${{ github.event.inputs.zip_archive }}
     permissions:
       id-token: write
     secrets:
+      AWS_ROLE_TO_ASSUME_ARN: ${{ secrets.AWS_ROLE_TO_ASSUME_ARN }}
       AWS_ACCOUNT: ${{ secrets.RSP_AWS_ACCOUNT }}
       AWS_REGION: ${{ secrets.RSP_AWS_REGION }}
-      BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+      BUCKET_NAME: ${{ secrets.RSP_NONPROD_S3_BUCKET_NAME }}
