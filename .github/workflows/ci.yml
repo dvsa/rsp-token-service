@@ -4,12 +4,23 @@ on:
   push:
     branches:
       - '**'
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches:
+      - '**'
 
 concurrency:
   group: token-service-ci-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  check-pr-title:
+    name: Check PR Title
+    if: github.event_name == 'pull_request'
+    uses: dvsa/.github/.github/workflows/conventional-commits.yaml@v7
+    with:
+      title: ${{ github.event.pull_request.title }}
+
   lint:
     uses: dvsa/.github/.github/workflows/nodejs-lint.yaml@v7
     with:
