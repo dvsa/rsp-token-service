@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/dvsa/rsp-token-service/compare/v4.1.0...v4.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* revert role to assume for release workflow ([#81](https://github.com/dvsa/rsp-token-service/issues/81)) ([7c1ee65](https://github.com/dvsa/rsp-token-service/commit/7c1ee6560483d952cb9d437757281dbc15b5f75d))
+
 ## [4.1.0](https://github.com/dvsa/rsp-token-service/compare/v4.0.1...v4.1.0) (2026-12-07)
 
 
